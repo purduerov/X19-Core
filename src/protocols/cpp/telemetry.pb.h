@@ -70,6 +70,14 @@ class SensorData;
 struct SensorDataDefaultTypeInternal;
 extern SensorDataDefaultTypeInternal _SensorData_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull SensorData_class_data_;
+class ThrustCommand;
+struct ThrustCommandDefaultTypeInternal;
+extern ThrustCommandDefaultTypeInternal _ThrustCommand_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ThrustCommand_class_data_;
+class ThrusterCommand;
+struct ThrusterCommandDefaultTypeInternal;
+extern ThrusterCommandDefaultTypeInternal _ThrusterCommand_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull ThrusterCommand_class_data_;
 class Vector3D;
 struct Vector3DDefaultTypeInternal;
 extern Vector3DDefaultTypeInternal _Vector3D_default_instance_;
@@ -148,7 +156,7 @@ class test final : public ::google::protobuf::Message
     return *reinterpret_cast<const test*>(
         &_test_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(test& a, test& b) { a.Swap(&b); }
   inline void Swap(test* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -500,6 +508,503 @@ class Vector3D final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull Vector3D_class_data_;
+// -------------------------------------------------------------------
+
+class ThrusterCommand final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:rov.telemetry.ThrusterCommand) */ {
+ public:
+  inline ThrusterCommand() : ThrusterCommand(nullptr) {}
+  ~ThrusterCommand() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ThrusterCommand* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ThrusterCommand));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ThrusterCommand(::google::protobuf::internal::ConstantInitialized);
+
+  inline ThrusterCommand(const ThrusterCommand& from) : ThrusterCommand(nullptr, from) {}
+  inline ThrusterCommand(ThrusterCommand&& from) noexcept
+      : ThrusterCommand(nullptr, ::std::move(from)) {}
+  inline ThrusterCommand& operator=(const ThrusterCommand& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ThrusterCommand& operator=(ThrusterCommand&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ThrusterCommand& default_instance() {
+    return *reinterpret_cast<const ThrusterCommand*>(
+        &_ThrusterCommand_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 6;
+  friend void swap(ThrusterCommand& a, ThrusterCommand& b) { a.Swap(&b); }
+  inline void Swap(ThrusterCommand* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ThrusterCommand* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ThrusterCommand* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ThrusterCommand>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ThrusterCommand& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ThrusterCommand& from) { ThrusterCommand::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ThrusterCommand* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "rov.telemetry.ThrusterCommand"; }
+
+  explicit ThrusterCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ThrusterCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ThrusterCommand& from);
+  ThrusterCommand(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ThrusterCommand&& from) noexcept
+      : ThrusterCommand(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kThrustersFieldNumber = 2,
+    kTimestampUsFieldNumber = 1,
+  };
+  // repeated uint32 thrusters = 2;
+  int thrusters_size() const;
+  private:
+  int _internal_thrusters_size() const;
+
+  public:
+  void clear_thrusters() ;
+  ::uint32_t thrusters(int index) const;
+  void set_thrusters(int index, ::uint32_t value);
+  void add_thrusters(::uint32_t value);
+  const ::google::protobuf::RepeatedField<::uint32_t>& thrusters() const;
+  ::google::protobuf::RepeatedField<::uint32_t>* PROTOBUF_NONNULL mutable_thrusters();
+
+  private:
+  const ::google::protobuf::RepeatedField<::uint32_t>& _internal_thrusters() const;
+  ::google::protobuf::RepeatedField<::uint32_t>* PROTOBUF_NONNULL _internal_mutable_thrusters();
+
+  public:
+  // uint64 timestamp_us = 1;
+  void clear_timestamp_us() ;
+  ::uint64_t timestamp_us() const;
+  void set_timestamp_us(::uint64_t value);
+
+  private:
+  ::uint64_t _internal_timestamp_us() const;
+  void _internal_set_timestamp_us(::uint64_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:rov.telemetry.ThrusterCommand)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<1, 2,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ThrusterCommand& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<::uint32_t> thrusters_;
+    ::google::protobuf::internal::CachedSize _thrusters_cached_byte_size_;
+    ::uint64_t timestamp_us_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_telemetry_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ThrusterCommand_class_data_;
+// -------------------------------------------------------------------
+
+class ThrustCommand final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:rov.telemetry.ThrustCommand) */ {
+ public:
+  inline ThrustCommand() : ThrustCommand(nullptr) {}
+  ~ThrustCommand() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ThrustCommand* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ThrustCommand));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ThrustCommand(::google::protobuf::internal::ConstantInitialized);
+
+  inline ThrustCommand(const ThrustCommand& from) : ThrustCommand(nullptr, from) {}
+  inline ThrustCommand(ThrustCommand&& from) noexcept
+      : ThrustCommand(nullptr, ::std::move(from)) {}
+  inline ThrustCommand& operator=(const ThrustCommand& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ThrustCommand& operator=(ThrustCommand&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ThrustCommand& default_instance() {
+    return *reinterpret_cast<const ThrustCommand*>(
+        &_ThrustCommand_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(ThrustCommand& a, ThrustCommand& b) { a.Swap(&b); }
+  inline void Swap(ThrustCommand* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ThrustCommand* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ThrustCommand* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ThrustCommand>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ThrustCommand& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ThrustCommand& from) { ThrustCommand::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ThrustCommand* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "rov.telemetry.ThrustCommand"; }
+
+  explicit ThrustCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ThrustCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ThrustCommand& from);
+  ThrustCommand(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ThrustCommand&& from) noexcept
+      : ThrustCommand(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kTimestampUsFieldNumber = 1,
+    kForwardFieldNumber = 2,
+    kStrafeFieldNumber = 3,
+    kVerticalFieldNumber = 4,
+    kPitchFieldNumber = 5,
+    kRollFieldNumber = 6,
+    kYawFieldNumber = 7,
+    kIsFineFieldNumber = 8,
+    kIsPoolCentricFieldNumber = 9,
+  };
+  // uint64 timestamp_us = 1;
+  void clear_timestamp_us() ;
+  ::uint64_t timestamp_us() const;
+  void set_timestamp_us(::uint64_t value);
+
+  private:
+  ::uint64_t _internal_timestamp_us() const;
+  void _internal_set_timestamp_us(::uint64_t value);
+
+  public:
+  // float forward = 2;
+  void clear_forward() ;
+  float forward() const;
+  void set_forward(float value);
+
+  private:
+  float _internal_forward() const;
+  void _internal_set_forward(float value);
+
+  public:
+  // float strafe = 3;
+  void clear_strafe() ;
+  float strafe() const;
+  void set_strafe(float value);
+
+  private:
+  float _internal_strafe() const;
+  void _internal_set_strafe(float value);
+
+  public:
+  // float vertical = 4;
+  void clear_vertical() ;
+  float vertical() const;
+  void set_vertical(float value);
+
+  private:
+  float _internal_vertical() const;
+  void _internal_set_vertical(float value);
+
+  public:
+  // float pitch = 5;
+  void clear_pitch() ;
+  float pitch() const;
+  void set_pitch(float value);
+
+  private:
+  float _internal_pitch() const;
+  void _internal_set_pitch(float value);
+
+  public:
+  // float roll = 6;
+  void clear_roll() ;
+  float roll() const;
+  void set_roll(float value);
+
+  private:
+  float _internal_roll() const;
+  void _internal_set_roll(float value);
+
+  public:
+  // float yaw = 7;
+  void clear_yaw() ;
+  float yaw() const;
+  void set_yaw(float value);
+
+  private:
+  float _internal_yaw() const;
+  void _internal_set_yaw(float value);
+
+  public:
+  // uint32 is_fine = 8;
+  void clear_is_fine() ;
+  ::uint32_t is_fine() const;
+  void set_is_fine(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_is_fine() const;
+  void _internal_set_is_fine(::uint32_t value);
+
+  public:
+  // bool is_pool_centric = 9;
+  void clear_is_pool_centric() ;
+  bool is_pool_centric() const;
+  void set_is_pool_centric(bool value);
+
+  private:
+  bool _internal_is_pool_centric() const;
+  void _internal_set_is_pool_centric(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:rov.telemetry.ThrustCommand)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 9,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ThrustCommand& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::uint64_t timestamp_us_;
+    float forward_;
+    float strafe_;
+    float vertical_;
+    float pitch_;
+    float roll_;
+    float yaw_;
+    ::uint32_t is_fine_;
+    bool is_pool_centric_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_telemetry_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ThrustCommand_class_data_;
 // -------------------------------------------------------------------
 
 class Quaternion final : public ::google::protobuf::Message
@@ -891,6 +1396,8 @@ class JoystickCommand final : public ::google::protobuf::Message
     kYawFieldNumber = 7,
     kIsFineFieldNumber = 8,
     kIsPoolCentricFieldNumber = 9,
+    kPitchLockFieldNumber = 10,
+    kDepthLockFieldNumber = 11,
   };
   // uint64 timestamp_us = 1;
   void clear_timestamp_us() ;
@@ -982,11 +1489,31 @@ class JoystickCommand final : public ::google::protobuf::Message
   void _internal_set_is_pool_centric(bool value);
 
   public:
+  // bool pitch_lock = 10;
+  void clear_pitch_lock() ;
+  bool pitch_lock() const;
+  void set_pitch_lock(bool value);
+
+  private:
+  bool _internal_pitch_lock() const;
+  void _internal_set_pitch_lock(bool value);
+
+  public:
+  // bool depth_lock = 11;
+  void clear_depth_lock() ;
+  bool depth_lock() const;
+  void set_depth_lock(bool value);
+
+  private:
+  bool _internal_depth_lock() const;
+  void _internal_set_depth_lock(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:rov.telemetry.JoystickCommand)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 9,
+  static const ::google::protobuf::internal::TcParseTable<4, 11,
                                    0, 0,
                                    2>
       _table_;
@@ -1017,6 +1544,8 @@ class JoystickCommand final : public ::google::protobuf::Message
     float yaw_;
     ::uint32_t is_fine_;
     bool is_pool_centric_;
+    bool pitch_lock_;
+    bool depth_lock_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2564,6 +3093,364 @@ inline bool JoystickCommand::_internal_is_pool_centric() const {
 inline void JoystickCommand::_internal_set_is_pool_centric(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.is_pool_centric_ = value;
+}
+
+// bool pitch_lock = 10;
+inline void JoystickCommand::clear_pitch_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_lock_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool JoystickCommand::pitch_lock() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.pitch_lock)
+  return _internal_pitch_lock();
+}
+inline void JoystickCommand::set_pitch_lock(bool value) {
+  _internal_set_pitch_lock(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.pitch_lock)
+}
+inline bool JoystickCommand::_internal_pitch_lock() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.pitch_lock_;
+}
+inline void JoystickCommand::_internal_set_pitch_lock(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_lock_ = value;
+}
+
+// bool depth_lock = 11;
+inline void JoystickCommand::clear_depth_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.depth_lock_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline bool JoystickCommand::depth_lock() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.depth_lock)
+  return _internal_depth_lock();
+}
+inline void JoystickCommand::set_depth_lock(bool value) {
+  _internal_set_depth_lock(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.depth_lock)
+}
+inline bool JoystickCommand::_internal_depth_lock() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.depth_lock_;
+}
+inline void JoystickCommand::_internal_set_depth_lock(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.depth_lock_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ThrustCommand
+
+// uint64 timestamp_us = 1;
+inline void ThrustCommand::clear_timestamp_us() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_us_ = ::uint64_t{0u};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::uint64_t ThrustCommand::timestamp_us() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.timestamp_us)
+  return _internal_timestamp_us();
+}
+inline void ThrustCommand::set_timestamp_us(::uint64_t value) {
+  _internal_set_timestamp_us(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.timestamp_us)
+}
+inline ::uint64_t ThrustCommand::_internal_timestamp_us() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timestamp_us_;
+}
+inline void ThrustCommand::_internal_set_timestamp_us(::uint64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_us_ = value;
+}
+
+// float forward = 2;
+inline void ThrustCommand::clear_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float ThrustCommand::forward() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.forward)
+  return _internal_forward();
+}
+inline void ThrustCommand::set_forward(float value) {
+  _internal_set_forward(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.forward)
+}
+inline float ThrustCommand::_internal_forward() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.forward_;
+}
+inline void ThrustCommand::_internal_set_forward(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_ = value;
+}
+
+// float strafe = 3;
+inline void ThrustCommand::clear_strafe() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float ThrustCommand::strafe() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.strafe)
+  return _internal_strafe();
+}
+inline void ThrustCommand::set_strafe(float value) {
+  _internal_set_strafe(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.strafe)
+}
+inline float ThrustCommand::_internal_strafe() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.strafe_;
+}
+inline void ThrustCommand::_internal_set_strafe(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_ = value;
+}
+
+// float vertical = 4;
+inline void ThrustCommand::clear_vertical() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vertical_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float ThrustCommand::vertical() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.vertical)
+  return _internal_vertical();
+}
+inline void ThrustCommand::set_vertical(float value) {
+  _internal_set_vertical(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.vertical)
+}
+inline float ThrustCommand::_internal_vertical() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.vertical_;
+}
+inline void ThrustCommand::_internal_set_vertical(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vertical_ = value;
+}
+
+// float pitch = 5;
+inline void ThrustCommand::clear_pitch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float ThrustCommand::pitch() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.pitch)
+  return _internal_pitch();
+}
+inline void ThrustCommand::set_pitch(float value) {
+  _internal_set_pitch(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.pitch)
+}
+inline float ThrustCommand::_internal_pitch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.pitch_;
+}
+inline void ThrustCommand::_internal_set_pitch(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pitch_ = value;
+}
+
+// float roll = 6;
+inline void ThrustCommand::clear_roll() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.roll_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float ThrustCommand::roll() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.roll)
+  return _internal_roll();
+}
+inline void ThrustCommand::set_roll(float value) {
+  _internal_set_roll(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.roll)
+}
+inline float ThrustCommand::_internal_roll() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.roll_;
+}
+inline void ThrustCommand::_internal_set_roll(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.roll_ = value;
+}
+
+// float yaw = 7;
+inline void ThrustCommand::clear_yaw() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.yaw_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float ThrustCommand::yaw() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.yaw)
+  return _internal_yaw();
+}
+inline void ThrustCommand::set_yaw(float value) {
+  _internal_set_yaw(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.yaw)
+}
+inline float ThrustCommand::_internal_yaw() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.yaw_;
+}
+inline void ThrustCommand::_internal_set_yaw(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.yaw_ = value;
+}
+
+// uint32 is_fine = 8;
+inline void ThrustCommand::clear_is_fine() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_fine_ = 0u;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::uint32_t ThrustCommand::is_fine() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.is_fine)
+  return _internal_is_fine();
+}
+inline void ThrustCommand::set_is_fine(::uint32_t value) {
+  _internal_set_is_fine(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.is_fine)
+}
+inline ::uint32_t ThrustCommand::_internal_is_fine() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_fine_;
+}
+inline void ThrustCommand::_internal_set_is_fine(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_fine_ = value;
+}
+
+// bool is_pool_centric = 9;
+inline void ThrustCommand::clear_is_pool_centric() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_pool_centric_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool ThrustCommand::is_pool_centric() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.is_pool_centric)
+  return _internal_is_pool_centric();
+}
+inline void ThrustCommand::set_is_pool_centric(bool value) {
+  _internal_set_is_pool_centric(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.is_pool_centric)
+}
+inline bool ThrustCommand::_internal_is_pool_centric() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_pool_centric_;
+}
+inline void ThrustCommand::_internal_set_is_pool_centric(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_pool_centric_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// ThrusterCommand
+
+// uint64 timestamp_us = 1;
+inline void ThrusterCommand::clear_timestamp_us() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_us_ = ::uint64_t{0u};
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::uint64_t ThrusterCommand::timestamp_us() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrusterCommand.timestamp_us)
+  return _internal_timestamp_us();
+}
+inline void ThrusterCommand::set_timestamp_us(::uint64_t value) {
+  _internal_set_timestamp_us(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrusterCommand.timestamp_us)
+}
+inline ::uint64_t ThrusterCommand::_internal_timestamp_us() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timestamp_us_;
+}
+inline void ThrusterCommand::_internal_set_timestamp_us(::uint64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_us_ = value;
+}
+
+// repeated uint32 thrusters = 2;
+inline int ThrusterCommand::_internal_thrusters_size() const {
+  return _internal_thrusters().size();
+}
+inline int ThrusterCommand::thrusters_size() const {
+  return _internal_thrusters_size();
+}
+inline void ThrusterCommand::clear_thrusters() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.thrusters_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::uint32_t ThrusterCommand::thrusters(int index) const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrusterCommand.thrusters)
+  return _internal_thrusters().Get(index);
+}
+inline void ThrusterCommand::set_thrusters(int index, ::uint32_t value) {
+  _internal_mutable_thrusters()->Set(index, value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrusterCommand.thrusters)
+}
+inline void ThrusterCommand::add_thrusters(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_thrusters()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:rov.telemetry.ThrusterCommand.thrusters)
+}
+inline const ::google::protobuf::RepeatedField<::uint32_t>& ThrusterCommand::thrusters() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:rov.telemetry.ThrusterCommand.thrusters)
+  return _internal_thrusters();
+}
+inline ::google::protobuf::RepeatedField<::uint32_t>* PROTOBUF_NONNULL ThrusterCommand::mutable_thrusters()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:rov.telemetry.ThrusterCommand.thrusters)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_thrusters();
+}
+inline const ::google::protobuf::RepeatedField<::uint32_t>&
+ThrusterCommand::_internal_thrusters() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.thrusters_;
+}
+inline ::google::protobuf::RepeatedField<::uint32_t>* PROTOBUF_NONNULL
+ThrusterCommand::_internal_mutable_thrusters() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.thrusters_;
 }
 
 // -------------------------------------------------------------------

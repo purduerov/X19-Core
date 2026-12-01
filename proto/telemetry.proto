@@ -46,6 +46,32 @@ message JoystickCommand {
   float yaw = 7;       // -1.0 to 1.0 (heading)
   uint32 is_fine = 8;        // power mode: FINE/STANDARD/YEET/MEGAYEET
   bool is_pool_centric = 9;
+  bool pitch_lock = 10;
+  bool depth_lock = 11;
+}
+
+message ThrustCommand {
+  uint64 timestamp_us = 1;
+  float forward = 2;
+  float strafe = 3;
+  float vertical = 4;
+  float pitch = 5;
+  float roll = 6;
+  float yaw = 7;
+  uint32 is_fine = 8;
+  bool is_pool_centric = 9;
+}
+
+// Per-thruster PWM output - thrust_control's output to thrust_to_spi, and
+// also what thrust_to_spi echoes back (hardware's acknowledged values) on
+// the thrust_response topic, same reuse pattern as X18's FinalThrustMsg.
+// PWM bytes are 0-255, 127=neutral (no uint8 in proto3, so uint32 here -
+// values are still expected to stay in the 0-255 range at the application
+// level). 8 slots for this year's thruster count; only 6 populated for the
+// current proof-of-concept, 2 left unused until the robot has 8 wired up.
+message ThrusterCommand {
+  uint64 timestamp_us = 1;
+  repeated uint32 thrusters = 2;
 }
 
 // testing message

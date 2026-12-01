@@ -8,6 +8,14 @@ nodes:
   - name: "videos"
     cmd: "python3 src/python/videos/get_ip.py"
 
+  - name: "rov_main"
+    cmd: "python3 src/python/thrust/rov_main.py"
+  
+  # Compiled C++ binary - must be built first (cmake, in src/cpp/thruster/),
+  # launch.yaml only runs the resulting executable, it doesn't build it.
+  - name: "thrust_control"
+    cmd: "./src/cpp/thruster/build/thrust_control"
+
   # - name: "thrusters"
   #   cmd: "python3 src/python/thrusters/thruster_node.py"
 

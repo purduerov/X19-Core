@@ -81,6 +81,66 @@ struct Vector3DDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 Vector3DDefaultTypeInternal _Vector3D_default_instance_;
 
+inline constexpr ThrusterCommand::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        thrusters_{},
+        _thrusters_cached_byte_size_{0},
+        timestamp_us_{::uint64_t{0u}} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ThrusterCommand::ThrusterCommand(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(ThrusterCommand_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ThrusterCommandDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ThrusterCommandDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ThrusterCommandDefaultTypeInternal() {}
+  union {
+    ThrusterCommand _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ThrusterCommandDefaultTypeInternal _ThrusterCommand_default_instance_;
+
+inline constexpr ThrustCommand::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        timestamp_us_{::uint64_t{0u}},
+        forward_{0},
+        strafe_{0},
+        vertical_{0},
+        pitch_{0},
+        roll_{0},
+        yaw_{0},
+        is_fine_{0u},
+        is_pool_centric_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ThrustCommand::ThrustCommand(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(ThrustCommand_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ThrustCommandDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ThrustCommandDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ThrustCommandDefaultTypeInternal() {}
+  union {
+    ThrustCommand _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ThrustCommandDefaultTypeInternal _ThrustCommand_default_instance_;
+
 inline constexpr Quaternion::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -121,7 +181,9 @@ inline constexpr JoystickCommand::Impl_::Impl_(
         roll_{0},
         yaw_{0},
         is_fine_{0u},
-        is_pool_centric_{false} {}
+        is_pool_centric_{false},
+        pitch_lock_{false},
+        depth_lock_{false} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR JoystickCommand::JoystickCommand(::_pbi::ConstantInitialized)
@@ -256,7 +318,7 @@ const ::uint32_t
         4,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_._has_bits_),
-        12, // hasbit index offset
+        14, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.timestamp_us_),
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.forward_),
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.strafe_),
@@ -266,6 +328,8 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.yaw_),
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.is_fine_),
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.is_pool_centric_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.pitch_lock_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::JoystickCommand, _impl_.depth_lock_),
         0,
         1,
         2,
@@ -275,6 +339,36 @@ const ::uint32_t
         6,
         7,
         8,
+        9,
+        10,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_._has_bits_),
+        12, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.timestamp_us_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.forward_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.strafe_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.vertical_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.pitch_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.roll_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.yaw_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.is_fine_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrustCommand, _impl_.is_pool_centric_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterCommand, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterCommand, _impl_.timestamp_us_),
+        PROTOBUF_FIELD_OFFSET(::rov::telemetry::ThrusterCommand, _impl_.thrusters_),
+        1,
+        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::rov::telemetry::test, _impl_._has_bits_),
         4, // hasbit index offset
@@ -289,7 +383,9 @@ static const ::_pbi::MigrationSchema
         {22, sizeof(::rov::telemetry::ImuData)},
         {33, sizeof(::rov::telemetry::SensorData)},
         {46, sizeof(::rov::telemetry::JoystickCommand)},
-        {67, sizeof(::rov::telemetry::test)},
+        {71, sizeof(::rov::telemetry::ThrustCommand)},
+        {92, sizeof(::rov::telemetry::ThrusterCommand)},
+        {99, sizeof(::rov::telemetry::test)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::rov::telemetry::_Vector3D_default_instance_._instance,
@@ -297,6 +393,8 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::rov::telemetry::_ImuData_default_instance_._instance,
     &::rov::telemetry::_SensorData_default_instance_._instance,
     &::rov::telemetry::_JoystickCommand_default_instance_._instance,
+    &::rov::telemetry::_ThrustCommand_default_instance_._instance,
+    &::rov::telemetry::_ThrusterCommand_default_instance_._instance,
     &::rov::telemetry::_test_default_instance_._instance,
 };
 const char descriptor_table_protodef_telemetry_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
@@ -313,24 +411,31 @@ const char descriptor_table_protodef_telemetry_2eproto[] ABSL_ATTRIBUTE_SECTION_
     "stamp_us\030\001 \001(\004\022-\n\014acceleration\030\002 \001(\0132\027.r"
     "ov.telemetry.Vector3D\0221\n\020angular_velocit"
     "y\030\003 \001(\0132\027.rov.telemetry.Vector3D\022\r\n\005dept"
-    "h\030\004 \001(\002\022\023\n\013temperature\030\005 \001(\002\"\256\001\n\017Joystic"
+    "h\030\004 \001(\002\022\023\n\013temperature\030\005 \001(\002\"\326\001\n\017Joystic"
     "kCommand\022\024\n\014timestamp_us\030\001 \001(\004\022\017\n\007forwar"
     "d\030\002 \001(\002\022\016\n\006strafe\030\003 \001(\002\022\020\n\010vertical\030\004 \001("
     "\002\022\r\n\005pitch\030\005 \001(\002\022\014\n\004roll\030\006 \001(\002\022\013\n\003yaw\030\007 "
     "\001(\002\022\017\n\007is_fine\030\010 \001(\r\022\027\n\017is_pool_centric\030"
-    "\t \001(\010\"\023\n\004test\022\013\n\003msg\030\001 \001(\tb\006proto3"
+    "\t \001(\010\022\022\n\npitch_lock\030\n \001(\010\022\022\n\ndepth_lock\030"
+    "\013 \001(\010\"\254\001\n\rThrustCommand\022\024\n\014timestamp_us\030"
+    "\001 \001(\004\022\017\n\007forward\030\002 \001(\002\022\016\n\006strafe\030\003 \001(\002\022\020"
+    "\n\010vertical\030\004 \001(\002\022\r\n\005pitch\030\005 \001(\002\022\014\n\004roll\030"
+    "\006 \001(\002\022\013\n\003yaw\030\007 \001(\002\022\017\n\007is_fine\030\010 \001(\r\022\027\n\017i"
+    "s_pool_centric\030\t \001(\010\":\n\017ThrusterCommand\022"
+    "\024\n\014timestamp_us\030\001 \001(\004\022\021\n\tthrusters\030\002 \003(\r"
+    "\"\023\n\004test\022\013\n\003msg\030\001 \001(\tb\006proto3"
 };
 static ::absl::once_flag descriptor_table_telemetry_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_telemetry_2eproto = {
     false,
     false,
-    714,
+    989,
     descriptor_table_protodef_telemetry_2eproto,
     "telemetry.proto",
     &descriptor_table_telemetry_2eproto_once,
     nullptr,
     0,
-    6,
+    8,
     schemas,
     file_default_instances,
     TableStruct_telemetry_2eproto::offsets,
@@ -1869,9 +1974,9 @@ inline void JoystickCommand::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, timestamp_us_),
            0,
-           offsetof(Impl_, is_pool_centric_) -
+           offsetof(Impl_, depth_lock_) -
                offsetof(Impl_, timestamp_us_) +
-               sizeof(Impl_::is_pool_centric_));
+               sizeof(Impl_::depth_lock_));
 }
 JoystickCommand::~JoystickCommand() {
   // @@protoc_insertion_point(destructor:rov.telemetry.JoystickCommand)
@@ -1930,16 +2035,16 @@ JoystickCommand::GetClassData() const {
   return JoystickCommand_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 9, 0, 0, 2>
+const ::_pbi::TcParseTable<4, 11, 0, 0, 2>
 JoystickCommand::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_._has_bits_),
     0, // no _extensions_
-    9, 120,  // max_field_number, fast_idx_mask
+    11, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294966784,  // skipmap
+    4294965248,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    9,  // num_field_entries
+    11,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
     JoystickCommand_class_data_.base(),
@@ -1986,8 +2091,14 @@ JoystickCommand::_table_ = {
     {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(JoystickCommand, _impl_.is_pool_centric_), 8>(),
      {72, 8, 0,
       PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.is_pool_centric_)}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // bool pitch_lock = 10;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(JoystickCommand, _impl_.pitch_lock_), 9>(),
+     {80, 9, 0,
+      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.pitch_lock_)}},
+    // bool depth_lock = 11;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(JoystickCommand, _impl_.depth_lock_), 10>(),
+     {88, 10, 0,
+      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.depth_lock_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -2013,6 +2124,10 @@ JoystickCommand::_table_ = {
     {PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.is_fine_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
     // bool is_pool_centric = 9;
     {PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.is_pool_centric_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool pitch_lock = 10;
+    {PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.pitch_lock_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool depth_lock = 11;
+    {PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.depth_lock_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
   }},
   // no aux_entries
   {{
@@ -2031,7 +2146,11 @@ PROTOBUF_NOINLINE void JoystickCommand::Clear() {
         reinterpret_cast<char*>(&_impl_.is_fine_) -
         reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.is_fine_));
   }
-  _impl_.is_pool_centric_ = false;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+    ::memset(&_impl_.is_pool_centric_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.depth_lock_) -
+        reinterpret_cast<char*>(&_impl_.is_pool_centric_)) + sizeof(_impl_.depth_lock_));
+  }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -2136,6 +2255,24 @@ PROTOBUF_NOINLINE void JoystickCommand::Clear() {
     }
   }
 
+  // bool pitch_lock = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (this_._internal_pitch_lock() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          10, this_._internal_pitch_lock(), target);
+    }
+  }
+
+  // bool depth_lock = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (this_._internal_depth_lock() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          11, this_._internal_depth_lock(), target);
+    }
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -2213,10 +2350,22 @@ PROTOBUF_NOINLINE void JoystickCommand::Clear() {
       }
     }
   }
-   {
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
     // bool is_pool_centric = 9;
     if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_is_pool_centric() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool pitch_lock = 10;
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (this_._internal_pitch_lock() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool depth_lock = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (this_._internal_depth_lock() != 0) {
         total_size += 2;
       }
     }
@@ -2281,9 +2430,21 @@ void JoystickCommand::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
   }
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-    if (from._internal_is_pool_centric() != 0) {
-      _this->_impl_.is_pool_centric_ = from._impl_.is_pool_centric_;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (from._internal_is_pool_centric() != 0) {
+        _this->_impl_.is_pool_centric_ = from._impl_.is_pool_centric_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (from._internal_pitch_lock() != 0) {
+        _this->_impl_.pitch_lock_ = from._impl_.pitch_lock_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (from._internal_depth_lock() != 0) {
+        _this->_impl_.depth_lock_ = from._impl_.depth_lock_;
+      }
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -2304,14 +2465,811 @@ void JoystickCommand::InternalSwap(JoystickCommand* PROTOBUF_RESTRICT PROTOBUF_N
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.is_pool_centric_)
-      + sizeof(JoystickCommand::_impl_.is_pool_centric_)
+      PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.depth_lock_)
+      + sizeof(JoystickCommand::_impl_.depth_lock_)
       - PROTOBUF_FIELD_OFFSET(JoystickCommand, _impl_.timestamp_us_)>(
           reinterpret_cast<char*>(&_impl_.timestamp_us_),
           reinterpret_cast<char*>(&other->_impl_.timestamp_us_));
 }
 
 ::google::protobuf::Metadata JoystickCommand::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class ThrustCommand::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<ThrustCommand>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_._has_bits_);
+};
+
+ThrustCommand::ThrustCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, ThrustCommand_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.ThrustCommand)
+}
+ThrustCommand::ThrustCommand(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ThrustCommand& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, ThrustCommand_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE ThrustCommand::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void ThrustCommand::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, timestamp_us_),
+           0,
+           offsetof(Impl_, is_pool_centric_) -
+               offsetof(Impl_, timestamp_us_) +
+               sizeof(Impl_::is_pool_centric_));
+}
+ThrustCommand::~ThrustCommand() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.ThrustCommand)
+  SharedDtor(*this);
+}
+inline void ThrustCommand::SharedDtor(MessageLite& self) {
+  ThrustCommand& this_ = static_cast<ThrustCommand&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL ThrustCommand::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) ThrustCommand(arena);
+}
+constexpr auto ThrustCommand::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(ThrustCommand),
+                                            alignof(ThrustCommand));
+}
+constexpr auto ThrustCommand::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_ThrustCommand_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &ThrustCommand::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<ThrustCommand>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &ThrustCommand::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<ThrustCommand>(), &ThrustCommand::ByteSizeLong,
+              &ThrustCommand::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_._cached_size_),
+          false,
+      },
+      &ThrustCommand::kDescriptorMethods,
+      &descriptor_table_telemetry_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull ThrustCommand_class_data_ =
+        ThrustCommand::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+ThrustCommand::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&ThrustCommand_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(ThrustCommand_class_data_.tc_table);
+  return ThrustCommand_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 9, 0, 0, 2>
+ThrustCommand::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_._has_bits_),
+    0, // no _extensions_
+    9, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294966784,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    9,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    ThrustCommand_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::rov::telemetry::ThrustCommand>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // uint64 timestamp_us = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(ThrustCommand, _impl_.timestamp_us_), 0>(),
+     {8, 0, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.timestamp_us_)}},
+    // float forward = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.forward_)}},
+    // float strafe = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.strafe_)}},
+    // float vertical = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.vertical_)}},
+    // float pitch = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.pitch_)}},
+    // float roll = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 5, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.roll_)}},
+    // float yaw = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 6, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.yaw_)}},
+    // uint32 is_fine = 8;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(ThrustCommand, _impl_.is_fine_), 7>(),
+     {64, 7, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.is_fine_)}},
+    // bool is_pool_centric = 9;
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(ThrustCommand, _impl_.is_pool_centric_), 8>(),
+     {72, 8, 0,
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.is_pool_centric_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // uint64 timestamp_us = 1;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.timestamp_us_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
+    // float forward = 2;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.forward_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float strafe = 3;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.strafe_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float vertical = 4;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.vertical_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float pitch = 5;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.pitch_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float roll = 6;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.roll_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float yaw = 7;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.yaw_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // uint32 is_fine = 8;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.is_fine_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // bool is_pool_centric = 9;
+    {PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.is_pool_centric_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void ThrustCommand::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.ThrustCommand)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    ::memset(&_impl_.timestamp_us_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.is_fine_) -
+        reinterpret_cast<char*>(&_impl_.timestamp_us_)) + sizeof(_impl_.is_fine_));
+  }
+  _impl_.is_pool_centric_ = false;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL ThrustCommand::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const ThrustCommand& this_ = static_cast<const ThrustCommand&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL ThrustCommand::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const ThrustCommand& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.ThrustCommand)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // uint64 timestamp_us = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (this_._internal_timestamp_us() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
+          1, this_._internal_timestamp_us(), target);
+    }
+  }
+
+  // float forward = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_forward()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          2, this_._internal_forward(), target);
+    }
+  }
+
+  // float strafe = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_strafe()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          3, this_._internal_strafe(), target);
+    }
+  }
+
+  // float vertical = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_vertical()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          4, this_._internal_vertical(), target);
+    }
+  }
+
+  // float pitch = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_pitch()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          5, this_._internal_pitch(), target);
+    }
+  }
+
+  // float roll = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_roll()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          6, this_._internal_roll(), target);
+    }
+  }
+
+  // float yaw = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (::absl::bit_cast<::uint32_t>(this_._internal_yaw()) != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteFloatToArray(
+          7, this_._internal_yaw(), target);
+    }
+  }
+
+  // uint32 is_fine = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (this_._internal_is_fine() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          8, this_._internal_is_fine(), target);
+    }
+  }
+
+  // bool is_pool_centric = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_is_pool_centric() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          9, this_._internal_is_pool_centric(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.ThrustCommand)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t ThrustCommand::ByteSizeLong(const MessageLite& base) {
+  const ThrustCommand& this_ = static_cast<const ThrustCommand&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t ThrustCommand::ByteSizeLong() const {
+  const ThrustCommand& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:rov.telemetry.ThrustCommand)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    // uint64 timestamp_us = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (this_._internal_timestamp_us() != 0) {
+        total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
+            this_._internal_timestamp_us());
+      }
+    }
+    // float forward = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_forward()) != 0) {
+        total_size += 5;
+      }
+    }
+    // float strafe = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_strafe()) != 0) {
+        total_size += 5;
+      }
+    }
+    // float vertical = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_vertical()) != 0) {
+        total_size += 5;
+      }
+    }
+    // float pitch = 5;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_pitch()) != 0) {
+        total_size += 5;
+      }
+    }
+    // float roll = 6;
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_roll()) != 0) {
+        total_size += 5;
+      }
+    }
+    // float yaw = 7;
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (::absl::bit_cast<::uint32_t>(this_._internal_yaw()) != 0) {
+        total_size += 5;
+      }
+    }
+    // uint32 is_fine = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_is_fine() != 0) {
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+            this_._internal_is_fine());
+      }
+    }
+  }
+   {
+    // bool is_pool_centric = 9;
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_is_pool_centric() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void ThrustCommand::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<ThrustCommand*>(&to_msg);
+  auto& from = static_cast<const ThrustCommand&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.ThrustCommand)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (from._internal_timestamp_us() != 0) {
+        _this->_impl_.timestamp_us_ = from._impl_.timestamp_us_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_forward()) != 0) {
+        _this->_impl_.forward_ = from._impl_.forward_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_strafe()) != 0) {
+        _this->_impl_.strafe_ = from._impl_.strafe_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_vertical()) != 0) {
+        _this->_impl_.vertical_ = from._impl_.vertical_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_pitch()) != 0) {
+        _this->_impl_.pitch_ = from._impl_.pitch_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_roll()) != 0) {
+        _this->_impl_.roll_ = from._impl_.roll_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (::absl::bit_cast<::uint32_t>(from._internal_yaw()) != 0) {
+        _this->_impl_.yaw_ = from._impl_.yaw_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_is_fine() != 0) {
+        _this->_impl_.is_fine_ = from._impl_.is_fine_;
+      }
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (from._internal_is_pool_centric() != 0) {
+      _this->_impl_.is_pool_centric_ = from._impl_.is_pool_centric_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void ThrustCommand::CopyFrom(const ThrustCommand& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.ThrustCommand)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void ThrustCommand::InternalSwap(ThrustCommand* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.is_pool_centric_)
+      + sizeof(ThrustCommand::_impl_.is_pool_centric_)
+      - PROTOBUF_FIELD_OFFSET(ThrustCommand, _impl_.timestamp_us_)>(
+          reinterpret_cast<char*>(&_impl_.timestamp_us_),
+          reinterpret_cast<char*>(&other->_impl_.timestamp_us_));
+}
+
+::google::protobuf::Metadata ThrustCommand::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class ThrusterCommand::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<ThrusterCommand>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_._has_bits_);
+};
+
+ThrusterCommand::ThrusterCommand(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, ThrusterCommand_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:rov.telemetry.ThrusterCommand)
+}
+PROTOBUF_NDEBUG_INLINE ThrusterCommand::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::rov::telemetry::ThrusterCommand& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        thrusters_{visibility, arena, from.thrusters_},
+        _thrusters_cached_byte_size_{0} {}
+
+ThrusterCommand::ThrusterCommand(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const ThrusterCommand& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, ThrusterCommand_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  ThrusterCommand* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.timestamp_us_ = from._impl_.timestamp_us_;
+
+  // @@protoc_insertion_point(copy_constructor:rov.telemetry.ThrusterCommand)
+}
+PROTOBUF_NDEBUG_INLINE ThrusterCommand::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        thrusters_{visibility, arena},
+        _thrusters_cached_byte_size_{0} {}
+
+inline void ThrusterCommand::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.timestamp_us_ = {};
+}
+ThrusterCommand::~ThrusterCommand() {
+  // @@protoc_insertion_point(destructor:rov.telemetry.ThrusterCommand)
+  SharedDtor(*this);
+}
+inline void ThrusterCommand::SharedDtor(MessageLite& self) {
+  ThrusterCommand& this_ = static_cast<ThrusterCommand&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL ThrusterCommand::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) ThrusterCommand(arena);
+}
+constexpr auto ThrusterCommand::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_.thrusters_) +
+          decltype(ThrusterCommand::_impl_.thrusters_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(ThrusterCommand), alignof(ThrusterCommand), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&ThrusterCommand::PlacementNew_,
+                                 sizeof(ThrusterCommand),
+                                 alignof(ThrusterCommand));
+  }
+}
+constexpr auto ThrusterCommand::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_ThrusterCommand_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &ThrusterCommand::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<ThrusterCommand>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &ThrusterCommand::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<ThrusterCommand>(), &ThrusterCommand::ByteSizeLong,
+              &ThrusterCommand::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_._cached_size_),
+          false,
+      },
+      &ThrusterCommand::kDescriptorMethods,
+      &descriptor_table_telemetry_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull ThrusterCommand_class_data_ =
+        ThrusterCommand::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+ThrusterCommand::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&ThrusterCommand_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(ThrusterCommand_class_data_.tc_table);
+  return ThrusterCommand_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 0, 0, 2>
+ThrusterCommand::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    ThrusterCommand_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::rov::telemetry::ThrusterCommand>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated uint32 thrusters = 2;
+    {::_pbi::TcParser::FastV32P1,
+     {18, 0, 0,
+      PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_.thrusters_)}},
+    // uint64 timestamp_us = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(ThrusterCommand, _impl_.timestamp_us_), 1>(),
+     {8, 1, 0,
+      PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_.timestamp_us_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // uint64 timestamp_us = 1;
+    {PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_.timestamp_us_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt64)},
+    // repeated uint32 thrusters = 2;
+    {PROTOBUF_FIELD_OFFSET(ThrusterCommand, _impl_.thrusters_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedUInt32)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void ThrusterCommand::Clear() {
+// @@protoc_insertion_point(message_clear_start:rov.telemetry.ThrusterCommand)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    _impl_.thrusters_.Clear();
+  }
+  _impl_.timestamp_us_ = ::uint64_t{0u};
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL ThrusterCommand::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const ThrusterCommand& this_ = static_cast<const ThrusterCommand&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL ThrusterCommand::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const ThrusterCommand& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:rov.telemetry.ThrusterCommand)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // uint64 timestamp_us = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_timestamp_us() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt64ToArray(
+          1, this_._internal_timestamp_us(), target);
+    }
+  }
+
+  // repeated uint32 thrusters = 2;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    {
+      int byte_size = this_._impl_._thrusters_cached_byte_size_.Get();
+      if (byte_size > 0) {
+        target = stream->WriteUInt32Packed(
+            2, this_._internal_thrusters(), byte_size, target);
+      }
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:rov.telemetry.ThrusterCommand)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t ThrusterCommand::ByteSizeLong(const MessageLite& base) {
+  const ThrusterCommand& this_ = static_cast<const ThrusterCommand&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t ThrusterCommand::ByteSizeLong() const {
+  const ThrusterCommand& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:rov.telemetry.ThrusterCommand)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // repeated uint32 thrusters = 2;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          ::_pbi::WireFormatLite::UInt32SizeWithPackedTagSize(
+              this_._internal_thrusters(), 1,
+              this_._impl_._thrusters_cached_byte_size_);
+    }
+    // uint64 timestamp_us = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (this_._internal_timestamp_us() != 0) {
+        total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(
+            this_._internal_timestamp_us());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void ThrusterCommand::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<ThrusterCommand*>(&to_msg);
+  auto& from = static_cast<const ThrusterCommand&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:rov.telemetry.ThrusterCommand)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_thrusters()->MergeFrom(from._internal_thrusters());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (from._internal_timestamp_us() != 0) {
+        _this->_impl_.timestamp_us_ = from._impl_.timestamp_us_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void ThrusterCommand::CopyFrom(const ThrusterCommand& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:rov.telemetry.ThrusterCommand)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void ThrusterCommand::InternalSwap(ThrusterCommand* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.thrusters_.InternalSwap(&other->_impl_.thrusters_);
+  swap(_impl_.timestamp_us_, other->_impl_.timestamp_us_);
+}
+
+::google::protobuf::Metadata ThrusterCommand::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
