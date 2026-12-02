@@ -21,7 +21,7 @@
 #include "thruster_control.hpp"
 
 // TODO: match these to the real port map
-static const char *COMMAND_ADDR = "tcp://127.0.0.1:5556"; // ControllerCommand + ControllerTuning in
+static const char *COMMAND_ADDR = "tcp://127.0.0.1:5558"; // ControllerCommand + ControllerTuning in
 static const char *SENSOR_ADDR = "tcp://127.0.0.1:5555";  // SensorData in
 static const char *OUTPUT_ADDR = "tcp://127.0.0.1:5557";  // ThrusterCommand out (we bind this one)
 

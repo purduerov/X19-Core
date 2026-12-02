@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package rov.telemetry;
 
-// A standard 3-axis representation for IMU data
 message Vector3D {
   float x = 1;
   float y = 2;
@@ -17,14 +16,13 @@ message Quaternion {
   float z = 4;
 }
 
-// Telemetry from the ROV sensors to the topside
 message SensorData {
-  uint64 timestamp_us = 1;
-  Vector3D acceleration = 2;      // m/s^2
-  Vector3D angular_velocity = 3;   // rad/s
-  float depth = 4;                 // meters (calculated from pressure)
-  float temperature = 5;           // Celsius
-  Quaternion orientation = 6;      // vehicle pose, local -> world (absent = assume level)
+  uint64 timestamp_us = 1
+  Vector3D acceleration = 2;
+  Vector3D angular_velocity = 3;
+  float depth = 4;
+  float temperature = 5;
+  Quaternion orientation = 6;
 }
 
 // testing message
@@ -40,7 +38,7 @@ message ControllerTuning {
   float k_d = 4;
 }
 
-// Control commands from topside (joystick) to the ROV
+// Control commands from surface to core
 message ControllerCommand {
   float x = 1;
   float y = 2;
@@ -48,15 +46,13 @@ message ControllerCommand {
   float roll = 4;
   float pitch = 5;
   float yaw = 6;
-  bool enable_depth_control = 7;  // master switch for depth hold
-  float target_depth = 8;         // unused by the hold logic (target is latched onboard)
-  bool depth_override = 9;        // true while the pilot holds the "free depth" button
+  bool enable_depth_control = 7;
+  float target_depth = 8;
+  bool depth_override = 9;
 }
 
-// Final output of the control node: a rigid transform (position + rotation)
-// sent to the thruster mapping
 message ThrusterCommand {
   uint64 timestamp_us = 1;
-  Vector3D translation = 2;  // local frame, vertical already replaced by depth hold when active
+  Vector3D translation = 2;
   Quaternion rotation = 3;
 }

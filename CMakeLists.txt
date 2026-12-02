@@ -6,15 +6,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(cppzmq REQUIRED)
-find_package(Protobuf REQUIRED)
+find_package(Protobuf CONFIG REQUIRED)
 find_package(Eigen3 REQUIRED NO_MODULE)
 
 file(GLOB_RECURSE PROTO_FILES "proto/*.proto" "src/protocols/cpp/*.proto")
-protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
+# generated sources are attached to protocols_lib below
 
-add_library(protocols_lib ${PROTO_SRCS} ${PROTO_HDRS})
-target_include_directories(protocols_lib PUBLIC "${CMAKE_CURRENT_BINARY_DIR}")
+add_library(protocols_lib)
+protobuf_generate(TARGET protocols_lib LANGUAGE cpp PROTOS ${PROTO_FILES})
+target_include_directories(protocols_lib PUBLIC "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/proto")
 target_link_libraries(protocols_lib PUBLIC protobuf::libprotobuf)
+find_package(absl REQUIRED)
+target_link_libraries(protocols_lib PUBLIC absl::log_internal_check_op absl::log_internal_message)
 
 # messaging wrappers are header-only
 add_library(messaging_lib INTERFACE)
