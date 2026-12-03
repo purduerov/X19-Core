@@ -47,6 +47,7 @@ def main():
                 print(f"[{name}] {line.rstrip()}", flush=True)
         except Exception:
             pass
+        #pass
 
     def stop_all(*args):
         nonlocal shutting_down
@@ -101,7 +102,8 @@ def main():
             preexec_fn=os.setsid
         )
         processes.append(proc)
-        threading.Thread(target=stream_output, args=(proc, name), daemon=True).start()
+        #threading.Thread(target=stream_output, args=(proc, name), daemon=True).start()
+        threading.Thread(target=None, args=(proc, name), daemon=True).start()
 
     print("--------------------------------------------------")
     print("✅ All nodes running. Press Ctrl+C to stop.\n")

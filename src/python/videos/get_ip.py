@@ -23,7 +23,7 @@ class IpSubscriberNode:
     Subscribes to the surface_ip topic published by Surface go2rtc_node,
     extracts the surface IP address, and launches RTSP camera streaming subprocesses.
     """
-    def __init__(self, surface_address: str = "tcp://192.168.1.10", topic: str = "surface_ip"):
+    def __init__(self, surface_address: str = "tcp://192.168.1.20", topic: str = "surface_ip"):
         self.surface_address = surface_address
         self.topic = topic
         self.cameras_launched = False
@@ -93,7 +93,7 @@ class IpSubscriberNode:
                 print("ℹ️ [ZMQ IP Sub Node] Device limit (4) reached.", flush=True)
                 break
 
-            print(f"🎥 [ZMQ IP Sub Node] Launching camera streamer #{cam_idx} for device {device} -> rtsp://{ip}:8554/camera{cam_idx}", flush=True)
+            #print(f"🎥 [ZMQ IP Sub Node] Launching camera streamer #{cam_idx} for device {device} -> rtsp://{ip}:8554/camera_{cam_idx}", flush=True)
             cmd = [
                 sys.executable,
                 script_path,
@@ -117,8 +117,8 @@ def main():
     parser = argparse.ArgumentParser(description="ZMQ Surface IP Subscriber & Camera Launcher")
     parser.add_argument(
         "--surface-address",
-        default=os.getenv("SURFACE_ZMQ_ADDRESS", "tcp://192.168.1.10:5556"),
-        help="ZMQ Publisher address of Surface Go2RTC node (default: tcp://192.168.1.10:5556)"
+        default=os.getenv("SURFACE_ZMQ_ADDRESS", "tcp://192.168.1.20:5556"),
+        help="ZMQ Publisher address of Surface Go2RTC node (default: tcp://192.168.1.20:5556)"
     )
     args = parser.parse_args()
 
@@ -144,4 +144,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
