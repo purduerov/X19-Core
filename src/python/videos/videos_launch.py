@@ -18,48 +18,80 @@ def main():
     camera_num = args.camera_number
 
     rtsp_url = f"rtsp://{ip_address}:8554/camera_{camera_num}"
-    print(f"🎥 [Camera Node] Starting stream for camera {camera_num} on {dev_name} → {rtsp_url}", flush=True)
+    log_path = f"/tmp/ffmpeg_camera_{camera_num}.log"
+
+    print(
+        f"🎥 [Camera Node] Starting stream for camera {camera_num} "
+        f"on {dev_name} → {rtsp_url}",
+        flush=True
+    )
 
     while True:
+        process = None
+
         try:
             command = [
-                        "ffmpeg",
-                        "-f", "v4l2",
-                        "-i", dev_name,
-                        # "-fflags", "nobuffer",
-                        "-codec:v", "copy",
-                        # "-g", "10",
-                        "-f", "rtsp",
-                        "-rtsp_transport", "tcp",
-                        rtsp_url
-                    ]  
-    #         command = [
-    #            "ffmpeg",
-     #           "-fflags", "nobuffer",
-      #          "-f", "v4l2",
-                #"-input_format", "h264",
-                #"-video_size", "320x240",
-       #         "-framerate", "10",
-        #        "-i", f"{dev_name}",
-               # "-codec:v", "copy",
-              #  "-f", "rtsp",
-             #   "-rtsp_transport", "tcp",
-            #    rtsp_url
-           # ]
+                "ffmpeg",
+                "-loglevel", "verbose",
+                "-stats",
+                "-f", "v4l2",
+                "-i", dev_name,
+                "-c:v", "copy",
+                "-f", "rtsp",
+                "-rtsp_transport", "tcp",
+                rtsp_url
+            ]
 
-            process = subprocess.Popen(command)
-            retcode = process.wait()
-            print(f"⚠️ [Camera Node] FFmpeg process exited with code {retcode}. Restarting in 3 seconds...", flush=True)
+            print(f"[Camera Node] FFmpeg logs: {log_path}", flush=True)
+
+            with open(log_path, "a", buffering=1) as log_file:
+
+                process = subprocess.Popen(
+                    command,
+                    stdout=log_file,
+                    stderr=subprocess.STDOUT
+                )
+
+                print(
+                    f"[Camera Node] FFmpeg PID: {process.pid}",
+                    flush=True
+                )
+
+                retcode = process.wait()
+
+            print(
+                f"⚠️ [Camera Node] FFmpeg exited with code {retcode}. "
+                "Restarting in 3 seconds...",
+                flush=True
+            )
+
             time.sleep(3)
 
-        except subprocess.CalledProcessError as e:
-            print(f"FFmpeg crashed for camera {camera_num} (exit code {e.returncode}). Restarting in 3 seconds...", flush=True)
-            time.sleep(3)
         except KeyboardInterrupt:
             print("\n🛑 [Camera Node] Stopping camera stream...", flush=True)
+
+            if process is not None and process.poll() is None:
+                process.terminate()
+
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
             break
+
         except Exception as e:
-            print(f"❌ [Camera Node] Unexpected error: {e}. Restarting in 5 seconds...", flush=True)
+            print(
+                f"❌ [Camera Node] Unexpected error: {e}. "
+                "Restarting in 5 seconds...",
+                flush=True
+            )
+
+            if process is not None and process.poll() is None:
+                process.terminate()
+                process.wait()
+
             time.sleep(5)
 
 
