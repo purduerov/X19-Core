@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Forward ThrusterCommand PWM values to the ROV's SPI thruster controller."""
+"""Forward ZMQ thruster commands to the SPI controller."""
 
 from __future__ import annotations
 
 import logging
-import math
 import signal
 import threading
 import time
@@ -23,8 +22,6 @@ SPI_DEVICE = 0
 SPI_CHANNEL = 0
 SPI_BAUD = 100_000
 SPI_FLAGS = 0
-SPI_RATE_HZ = 50
-COMMAND_TIMEOUT_S = 0.25
 
 THRUSTER_COUNT = 6
 NEUTRAL_PWM = 127
@@ -45,7 +42,6 @@ def _validate_pwm_values(values: Sequence[int]) -> tuple[int, ...]:
 
 
 def map_thrusters_to_spi(values: Sequence[int]) -> tuple[int, ...]:
-    """Keep the existing mapping from thrust_control order to SPI channel order."""
     pwm_values = _validate_pwm_values(values)
     return tuple(pwm_values[index] for index in SPI_THRUSTER_ORDER)
 
@@ -62,12 +58,18 @@ def crc32_mpeg2(data: Sequence[int]) -> int:
     return crc
 
 
-def build_thruster_frame(values: Sequence[int], message_id: int) -> bytes:
+def build_thruster_frame(
+    values: Sequence[int],
+    message_id: int,
+    message_type: int = THRUSTER_MESSAGE_TYPE,
+) -> bytes:
     pwm_values = _validate_pwm_values(values)
     if not 0 <= message_id <= 0xF:
         raise ValueError("SPI message ID must fit in four bits")
+    if not 0 <= message_type <= 0xF:
+        raise ValueError("SPI message type must fit in four bits")
 
-    payload = bytes(((message_id << 4) | THRUSTER_MESSAGE_TYPE, *pwm_values))
+    payload = bytes(((message_id << 4) | message_type, *pwm_values))
     checksum = crc32_mpeg2(payload)
     return payload + checksum.to_bytes(4, byteorder="big")
 
@@ -90,10 +92,7 @@ def main() -> None:
     from src.python.messaging import Publisher, Subscriber
     from src.protocols.python import telemetry_pb2
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(message)s",
-    )
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     stop_event = threading.Event()
     signal.signal(signal.SIGINT, lambda *_: stop_event.set())
@@ -103,20 +102,28 @@ def main() -> None:
     if spi_handle < 0:
         raise RuntimeError(f"Could not open SPI device/channel: {spi_handle}")
 
-    latest_pwm = (NEUTRAL_PWM,) * THRUSTER_COUNT
-    last_command_at: float | None = None
     message_id = 0
-    consecutive_bad_responses = 0
 
-    def receive_command(message: telemetry_pb2.ThrusterCommand) -> None:
-        nonlocal latest_pwm, last_command_at
+    def on_thruster_command(message: telemetry_pb2.ThrusterCommand) -> None:
+        nonlocal message_id
         try:
-            latest_pwm = map_thrusters_to_spi(list(message.thrusters))
+            pwm_values = map_thrusters_to_spi(list(message.thrusters))
         except ValueError as error:
             logging.warning("Ignoring invalid ThrusterCommand: %s", error)
             return
 
-        last_command_at = time.monotonic()
+        frame = build_thruster_frame(pwm_values, message_id)
+        _, rx_buffer = lgpio.spi_xfer(spi_handle, frame)
+        message_id = (message_id + 1) & 0xF
+
+        response = decode_thruster_response(rx_buffer)
+        if response is not None:
+            response_publisher.publish(
+                telemetry_pb2.ThrusterCommand(
+                    timestamp_us=time.time_ns() // 1_000,
+                    thrusters=response,
+                )
+            )
 
     try:
         with (
@@ -124,87 +131,23 @@ def main() -> None:
                 address=COMMAND_ADDRESS,
                 topic=COMMAND_TOPIC,
                 message_type=telemetry_pb2.ThrusterCommand,
-                callback=receive_command,
+                callback=on_thruster_command,
             ) as subscriber,
             Publisher(address=RESPONSE_ADDRESS, topic=RESPONSE_TOPIC) as response_publisher,
         ):
-            logging.info(
-                "Listening on %s (%s); sending SPI frames at %d Hz",
-                COMMAND_ADDRESS,
-                COMMAND_TOPIC,
-                SPI_RATE_HZ,
-            )
-
-            period_s = 1.0 / SPI_RATE_HZ
-            next_send_at = time.monotonic()
-            stale_warning_shown = False
-
+            logging.info("Listening on %s (%s)", COMMAND_ADDRESS, COMMAND_TOPIC)
             while not stop_event.is_set():
-                remaining_s = max(0.0, next_send_at - time.monotonic())
-                subscriber.spin_once(timeout_ms=math.ceil(remaining_s * 1000))
-
-                now = time.monotonic()
-                if now < next_send_at:
-                    continue
-
-                command_is_stale = (
-                    last_command_at is not None
-                    and now - last_command_at > COMMAND_TIMEOUT_S
-                )
-                if command_is_stale:
-                    pwm_values = (NEUTRAL_PWM,) * THRUSTER_COUNT
-                    if not stale_warning_shown:
-                        logging.warning(
-                            "ThrusterCommand timed out; sending neutral PWM values"
-                        )
-                        stale_warning_shown = True
-                else:
-                    pwm_values = latest_pwm
-                    if stale_warning_shown:
-                        logging.info("ThrusterCommand stream resumed")
-                        stale_warning_shown = False
-
-                frame = build_thruster_frame(pwm_values, message_id)
-                transferred, rx_buffer = lgpio.spi_xfer(spi_handle, frame)
-                response = None
-                if transferred == FRAME_SIZE:
-                    response = decode_thruster_response(rx_buffer)
-
-                if response is None:
-                    consecutive_bad_responses += 1
-                    if consecutive_bad_responses == 1 or (
-                        consecutive_bad_responses % SPI_RATE_HZ == 0
-                    ):
-                        logging.warning(
-                            "No valid SPI response for %d consecutive transfers",
-                            consecutive_bad_responses,
-                        )
-                else:
-                    if consecutive_bad_responses:
-                        logging.info(
-                            "SPI responses recovered after %d missed transfers",
-                            consecutive_bad_responses,
-                        )
-                        consecutive_bad_responses = 0
-
-                    response_message = telemetry_pb2.ThrusterCommand(
-                        timestamp_us=time.time_ns() // 1_000,
-                        thrusters=response,
-                    )
-                    response_publisher.publish(response_message)
-
-                message_id = (message_id + 1) & 0xF
-                next_send_at += period_s
-                finished_at = time.monotonic()
-                if next_send_at <= finished_at:
-                    next_send_at = finished_at + period_s
+                subscriber.spin_once(timeout_ms=100)
     finally:
         try:
-            neutral_frame = build_thruster_frame(
-                (NEUTRAL_PWM,) * THRUSTER_COUNT,
-                message_id,
+            lgpio.spi_xfer(
+                spi_handle,
+                build_thruster_frame(
+                    (NEUTRAL_PWM,) * THRUSTER_COUNT,
+                    message_id,
+                    message_type=0,
+                ),
             )
-            lgpio.spi_xfer(spi_handle, neutral_frame)
         finally:
             lgpio.spi_close(spi_handle)
 

@@ -22,6 +22,11 @@ class ThrusterSpiCodecTests(unittest.TestCase):
             crc32_mpeg2(frame[:7]),
         )
 
+    def test_shutdown_message_uses_kill_type(self):
+        frame = build_thruster_frame((127,) * 6, message_id=4, message_type=0)
+
+        self.assertEqual(frame[0], 0x40)
+
     def test_mapping_preserves_spi_channel_order(self):
         self.assertEqual(
             map_thrusters_to_spi((10, 20, 30, 40, 50, 60)),
