@@ -22,20 +22,18 @@ def main():
 
     while True:
         try:
-            process = subprocess.run(
-                    [
+            command = [
                         "ffmpeg",
                         "-f", "v4l2",
                         "-i", dev_name,
-                        "-fflags", "nobuffer",
+                        # "-fflags", "nobuffer",
                         "-codec:v", "copy",
-                        "-g", "10   ",
+                        # "-g", "10",
                         "-f", "rtsp",
+                        "-rtsp_transport", "tcp",
                         rtsp_url
-                    ],
-                    check=True
-            )
-   #         command = [
+                    ]  
+    #         command = [
     #            "ffmpeg",
      #           "-fflags", "nobuffer",
       #          "-f", "v4l2",
@@ -49,11 +47,10 @@ def main():
             #    rtsp_url
            # ]
 
-            #process = subprocess.Popen(command)
-            #retcode = process.wait()
+            process = subprocess.Popen(command)
+            retcode = process.wait()
             print(f"⚠️ [Camera Node] FFmpeg process exited with code {retcode}. Restarting in 3 seconds...", flush=True)
-            #time.sleep(3)
-            break
+            time.sleep(3)
 
         except subprocess.CalledProcessError as e:
             print(f"FFmpeg crashed for camera {camera_num} (exit code {e.returncode}). Restarting in 3 seconds...", flush=True)
