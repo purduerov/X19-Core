@@ -16,6 +16,9 @@ nodes:
   - name: "thrust_control"
     cmd: "./src/cpp/thruster/build/thrust_control"
 
+  - name: "thrust_to_spi"
+    cmd: "python3 src/python/thrust/thrust_to_spi.py"
+
   # - name: "thrusters"
   #   cmd: "python3 src/python/thrusters/thruster_node.py"
 

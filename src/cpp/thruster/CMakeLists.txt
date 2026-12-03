@@ -5,12 +5,12 @@ project(X19Thruster LANGUAGES CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(Eigen3 REQUIRED NO_MODULE)
-# CONFIG (not the legacy FindProtobuf.cmake MODULE) - modern protobuf (22+)
-# depends on Abseil, and only the vendor's own protobuf-config.cmake
-# correctly declares that as a transitive link dependency. MODULE mode
-# finds libprotobuf fine but silently drops the Abseil symbols it needs,
-# which fails at link time, not configure time - easy to miss.
-find_package(protobuf CONFIG REQUIRED)
+# Prefer the vendor config, which carries transitive dependencies for modern
+# Protobuf builds. Ubuntu's packaged Protobuf 3.21 only provides FindProtobuf.
+find_package(protobuf CONFIG QUIET)
+if(NOT protobuf_FOUND)
+    find_package(Protobuf REQUIRED MODULE)
+endif()
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(ZMQ REQUIRED libzmq)
 

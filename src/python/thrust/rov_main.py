@@ -3,10 +3,8 @@
 ROV main node.
 
 Subscribes to JoystickCommand from Surface (the pilot's raw 6-DOF input +
-power mode), and on a fixed-rate timer, repackages it into a ThrustCommand
-for thrust_control to consume - decoupling thrust_control's loop timing
-from however often Surface actually publishes, same reasoning as X18's
-15Hz timer.
+power mode), and republishes it as ThrustCommand at the update rate expected
+by the downstream SPI thruster controller.
 
 ThrustCommand is a separate message from JoystickCommand (mirrors X18's
 ThrustCommandMsg being distinct from RovVelocityCommand), but has the same
@@ -29,7 +27,8 @@ quitEvent = threading.Event()
 signal.signal(signal.SIGTERM, lambda *_args: quitEvent.set())
 signal.signal(signal.SIGINT, lambda *_args: quitEvent.set())
 
-DEFAULT_RATE_HZ = 15.0  # matches X18 ROV_main.py's timer rate
+DEFAULT_RATE_HZ = 50.0
+COMMAND_TIMEOUT_S = 0.25
 
 
 def main():
@@ -47,6 +46,7 @@ def main():
     args = parser.parse_args()
 
     latest_command = telemetry_pb2.JoystickCommand()
+    latest_command_at: float | None = None
     publisher = Publisher(address=args.pub_address, topic=args.pub_topic)
 
     def _controller_input(msg: "telemetry_pb2.JoystickCommand") -> None:
@@ -55,8 +55,9 @@ def main():
         Just stores the latest command; publishing happens separately in
         on_loop(), on its own fixed-rate schedule.
         """
-        nonlocal latest_command
+        nonlocal latest_command, latest_command_at
         latest_command = msg
+        latest_command_at = time.monotonic()
 
     def on_loop() -> None:
         """
@@ -66,16 +67,23 @@ def main():
         instead, since ZMQ's Subscriber/Publisher wrappers don't have
         ROS2's built-in timer/callback scheduler to register with.
         """
+        command = latest_command
+        if (
+            latest_command_at is None
+            or time.monotonic() - latest_command_at > COMMAND_TIMEOUT_S
+        ):
+            command = telemetry_pb2.JoystickCommand()
+
         thrust_command = telemetry_pb2.ThrustCommand()
-        thrust_command.timestamp_us = latest_command.timestamp_us
-        thrust_command.forward = latest_command.forward
-        thrust_command.strafe = latest_command.strafe
-        thrust_command.vertical = latest_command.vertical
-        thrust_command.pitch = latest_command.pitch
-        thrust_command.roll = latest_command.roll
-        thrust_command.yaw = latest_command.yaw
-        thrust_command.is_fine = latest_command.is_fine
-        thrust_command.is_pool_centric = latest_command.is_pool_centric
+        thrust_command.timestamp_us = command.timestamp_us
+        thrust_command.forward = command.forward
+        thrust_command.strafe = command.strafe
+        thrust_command.vertical = command.vertical
+        thrust_command.pitch = command.pitch
+        thrust_command.roll = command.roll
+        thrust_command.yaw = command.yaw
+        thrust_command.is_fine = command.is_fine
+        thrust_command.is_pool_centric = command.is_pool_centric
         publisher.publish(thrust_command)
 
     subscriber = Subscriber(

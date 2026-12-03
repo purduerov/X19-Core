@@ -127,7 +127,8 @@ int main() {
     );
 
     std::cout << "[Thrust Control] Subscribed to tcp://127.0.0.1:5559 (topic='thrust_command'). "
-                 "Publishing on tcp://127.0.0.1:5560 (topic='final_thrust'). Press Ctrl+C to stop.\n";
+                 "Publishing on tcp://127.0.0.1:5560 (topic='final_thrust'). Press Ctrl+C to stop.\n"
+              << std::flush;
 
     while (!quitFlag.load()) {
         try {
