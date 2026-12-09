@@ -1,9 +1,7 @@
 /*
- * Control node. Everything under src/cpp/control/ builds into this one program.
- *
  * Inputs:  ControllerCommand (joystick + depth hold switches), SensorData
  *          (depth + orientation), ControllerTuning (live PID gains)
- * Output:  ThrusterCommand -- one rigid transform (position + rotation),
+ * Output:  ThrusterCommand: a transform (position + rotation),
  *          the only thing this node publishes, for the thruster mapping.
  */
 #include <Eigen/Dense>
@@ -79,12 +77,11 @@ int main() {
   std::signal(SIGINT, on_signal);
   std::signal(SIGTERM, on_signal);
 
-  DepthControl controller((Weights){.k_p = 0, .k_i = 0, .k_d = 0}); // TODO: tune (live via ControllerTuning)
+  DepthControl controller((Weights){.k_p = 0, .k_i = 0, .k_d = 0});
   DepthHold hold(controller);
 
-  // latest inputs (callbacks run inside spinOnce, i.e. on this thread)
   Eigen::Isometry3d joystick = Eigen::Isometry3d::Identity();
-  Eigen::AngleAxisd pose(Eigen::Quaterniond::Identity()); // assume level until the IMU says otherwise
+  Eigen::AngleAxisd pose(Eigen::Quaterniond::Identity());
   bool enable = false, override_held = false;
   auto last_command = Clock::time_point::min();
   auto last_sensor = Clock::time_point::min();
@@ -152,7 +149,7 @@ int main() {
     std::this_thread::sleep_until(next_tick);
   }
 
-  // leave the vehicle neutral on shutdown
+  // neutral on shutdown
   publish_transform(out_pub, Eigen::Isometry3d::Identity());
   return 0;
 }
