@@ -19,6 +19,7 @@ LAUNCH_RUNNER="$REPO_ROOT/scripts/launch.py"
 # Parse optional surface IP flag
 SURFACE_IP=""
 
+#### Usage and parsing args: ######
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -i|--ip|--surface-ip|-s|--surface-address)
@@ -45,6 +46,8 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+##### Parsing Args finished ###### 
+
 
 # Activate virtual environment if available
 if [ -d "$REPO_ROOT/.venv/bin" ]; then
@@ -68,7 +71,7 @@ if ! python3 -c "import yaml" &> /dev/null; then
   exit 1
 fi
 
-# 3. Check configuration file
+# 3. Check configuration file (the yaml file: launch.yaml)
 if [ ! -f "$CONFIG_FILE" ]; then
   echo "❌ Error: Configuration file not found: $CONFIG_FILE"
   exit 1
