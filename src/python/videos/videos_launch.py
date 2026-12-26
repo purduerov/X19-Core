@@ -24,6 +24,7 @@ def main():
         try:
             command = [
                         "ffmpeg",
+                        "-nostats",
                         "-f", "v4l2",
                         "-i", dev_name,
                         # "-fflags", "nobuffer",

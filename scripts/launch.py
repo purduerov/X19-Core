@@ -102,8 +102,7 @@ def main():
             preexec_fn=os.setsid
         )
         processes.append(proc)
-        #threading.Thread(target=stream_output, args=(proc, name), daemon=True).start()
-        threading.Thread(target=None, args=(proc, name), daemon=True).start()
+        threading.Thread(target=stream_output, args=(proc, name), daemon=True).start()
 
     print("--------------------------------------------------")
     print("✅ All nodes running. Press Ctrl+C to stop.\n")

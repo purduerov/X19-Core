@@ -58,6 +58,12 @@ extern QuaternionDefaultTypeInternal _Quaternion_default_instance_;
 class SensorData;
 struct SensorDataDefaultTypeInternal;
 extern SensorDataDefaultTypeInternal _SensorData_default_instance_;
+class ThrustCommand;
+struct ThrustCommandDefaultTypeInternal;
+extern ThrustCommandDefaultTypeInternal _ThrustCommand_default_instance_;
+class ThrusterCommand;
+struct ThrusterCommandDefaultTypeInternal;
+extern ThrusterCommandDefaultTypeInternal _ThrusterCommand_default_instance_;
 class Vector3D;
 struct Vector3DDefaultTypeInternal;
 extern Vector3DDefaultTypeInternal _Vector3D_default_instance_;
@@ -71,6 +77,8 @@ template<> ::rov::telemetry::ImuData* Arena::CreateMaybeMessage<::rov::telemetry
 template<> ::rov::telemetry::JoystickCommand* Arena::CreateMaybeMessage<::rov::telemetry::JoystickCommand>(Arena*);
 template<> ::rov::telemetry::Quaternion* Arena::CreateMaybeMessage<::rov::telemetry::Quaternion>(Arena*);
 template<> ::rov::telemetry::SensorData* Arena::CreateMaybeMessage<::rov::telemetry::SensorData>(Arena*);
+template<> ::rov::telemetry::ThrustCommand* Arena::CreateMaybeMessage<::rov::telemetry::ThrustCommand>(Arena*);
+template<> ::rov::telemetry::ThrusterCommand* Arena::CreateMaybeMessage<::rov::telemetry::ThrusterCommand>(Arena*);
 template<> ::rov::telemetry::Vector3D* Arena::CreateMaybeMessage<::rov::telemetry::Vector3D>(Arena*);
 template<> ::rov::telemetry::test* Arena::CreateMaybeMessage<::rov::telemetry::test>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
@@ -987,6 +995,10 @@ class JoystickCommand final :
     kPitchFieldNumber = 5,
     kRollFieldNumber = 6,
     kYawFieldNumber = 7,
+    kIsFineFieldNumber = 8,
+    kIsPoolCentricFieldNumber = 9,
+    kPitchLockFieldNumber = 10,
+    kDepthLockFieldNumber = 11,
   };
   // uint64 timestamp_us = 1;
   void clear_timestamp_us();
@@ -1051,6 +1063,42 @@ class JoystickCommand final :
   void _internal_set_yaw(float value);
   public:
 
+  // uint32 is_fine = 8;
+  void clear_is_fine();
+  uint32_t is_fine() const;
+  void set_is_fine(uint32_t value);
+  private:
+  uint32_t _internal_is_fine() const;
+  void _internal_set_is_fine(uint32_t value);
+  public:
+
+  // bool is_pool_centric = 9;
+  void clear_is_pool_centric();
+  bool is_pool_centric() const;
+  void set_is_pool_centric(bool value);
+  private:
+  bool _internal_is_pool_centric() const;
+  void _internal_set_is_pool_centric(bool value);
+  public:
+
+  // bool pitch_lock = 10;
+  void clear_pitch_lock();
+  bool pitch_lock() const;
+  void set_pitch_lock(bool value);
+  private:
+  bool _internal_pitch_lock() const;
+  void _internal_set_pitch_lock(bool value);
+  public:
+
+  // bool depth_lock = 11;
+  void clear_depth_lock();
+  bool depth_lock() const;
+  void set_depth_lock(bool value);
+  private:
+  bool _internal_depth_lock() const;
+  void _internal_set_depth_lock(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:rov.telemetry.JoystickCommand)
  private:
   class _Internal;
@@ -1066,6 +1114,419 @@ class JoystickCommand final :
     float pitch_;
     float roll_;
     float yaw_;
+    uint32_t is_fine_;
+    bool is_pool_centric_;
+    bool pitch_lock_;
+    bool depth_lock_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_telemetry_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ThrustCommand final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:rov.telemetry.ThrustCommand) */ {
+ public:
+  inline ThrustCommand() : ThrustCommand(nullptr) {}
+  ~ThrustCommand() override;
+  explicit PROTOBUF_CONSTEXPR ThrustCommand(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ThrustCommand(const ThrustCommand& from);
+  ThrustCommand(ThrustCommand&& from) noexcept
+    : ThrustCommand() {
+    *this = ::std::move(from);
+  }
+
+  inline ThrustCommand& operator=(const ThrustCommand& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ThrustCommand& operator=(ThrustCommand&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ThrustCommand& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ThrustCommand* internal_default_instance() {
+    return reinterpret_cast<const ThrustCommand*>(
+               &_ThrustCommand_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    5;
+
+  friend void swap(ThrustCommand& a, ThrustCommand& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ThrustCommand* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ThrustCommand* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ThrustCommand* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ThrustCommand>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ThrustCommand& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ThrustCommand& from) {
+    ThrustCommand::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ThrustCommand* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "rov.telemetry.ThrustCommand";
+  }
+  protected:
+  explicit ThrustCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTimestampUsFieldNumber = 1,
+    kForwardFieldNumber = 2,
+    kStrafeFieldNumber = 3,
+    kVerticalFieldNumber = 4,
+    kPitchFieldNumber = 5,
+    kRollFieldNumber = 6,
+    kYawFieldNumber = 7,
+    kIsFineFieldNumber = 8,
+    kIsPoolCentricFieldNumber = 9,
+  };
+  // uint64 timestamp_us = 1;
+  void clear_timestamp_us();
+  uint64_t timestamp_us() const;
+  void set_timestamp_us(uint64_t value);
+  private:
+  uint64_t _internal_timestamp_us() const;
+  void _internal_set_timestamp_us(uint64_t value);
+  public:
+
+  // float forward = 2;
+  void clear_forward();
+  float forward() const;
+  void set_forward(float value);
+  private:
+  float _internal_forward() const;
+  void _internal_set_forward(float value);
+  public:
+
+  // float strafe = 3;
+  void clear_strafe();
+  float strafe() const;
+  void set_strafe(float value);
+  private:
+  float _internal_strafe() const;
+  void _internal_set_strafe(float value);
+  public:
+
+  // float vertical = 4;
+  void clear_vertical();
+  float vertical() const;
+  void set_vertical(float value);
+  private:
+  float _internal_vertical() const;
+  void _internal_set_vertical(float value);
+  public:
+
+  // float pitch = 5;
+  void clear_pitch();
+  float pitch() const;
+  void set_pitch(float value);
+  private:
+  float _internal_pitch() const;
+  void _internal_set_pitch(float value);
+  public:
+
+  // float roll = 6;
+  void clear_roll();
+  float roll() const;
+  void set_roll(float value);
+  private:
+  float _internal_roll() const;
+  void _internal_set_roll(float value);
+  public:
+
+  // float yaw = 7;
+  void clear_yaw();
+  float yaw() const;
+  void set_yaw(float value);
+  private:
+  float _internal_yaw() const;
+  void _internal_set_yaw(float value);
+  public:
+
+  // uint32 is_fine = 8;
+  void clear_is_fine();
+  uint32_t is_fine() const;
+  void set_is_fine(uint32_t value);
+  private:
+  uint32_t _internal_is_fine() const;
+  void _internal_set_is_fine(uint32_t value);
+  public:
+
+  // bool is_pool_centric = 9;
+  void clear_is_pool_centric();
+  bool is_pool_centric() const;
+  void set_is_pool_centric(bool value);
+  private:
+  bool _internal_is_pool_centric() const;
+  void _internal_set_is_pool_centric(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:rov.telemetry.ThrustCommand)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t timestamp_us_;
+    float forward_;
+    float strafe_;
+    float vertical_;
+    float pitch_;
+    float roll_;
+    float yaw_;
+    uint32_t is_fine_;
+    bool is_pool_centric_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_telemetry_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ThrusterCommand final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:rov.telemetry.ThrusterCommand) */ {
+ public:
+  inline ThrusterCommand() : ThrusterCommand(nullptr) {}
+  ~ThrusterCommand() override;
+  explicit PROTOBUF_CONSTEXPR ThrusterCommand(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ThrusterCommand(const ThrusterCommand& from);
+  ThrusterCommand(ThrusterCommand&& from) noexcept
+    : ThrusterCommand() {
+    *this = ::std::move(from);
+  }
+
+  inline ThrusterCommand& operator=(const ThrusterCommand& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ThrusterCommand& operator=(ThrusterCommand&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ThrusterCommand& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ThrusterCommand* internal_default_instance() {
+    return reinterpret_cast<const ThrusterCommand*>(
+               &_ThrusterCommand_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    6;
+
+  friend void swap(ThrusterCommand& a, ThrusterCommand& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ThrusterCommand* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ThrusterCommand* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ThrusterCommand* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ThrusterCommand>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ThrusterCommand& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ThrusterCommand& from) {
+    ThrusterCommand::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ThrusterCommand* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "rov.telemetry.ThrusterCommand";
+  }
+  protected:
+  explicit ThrusterCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kThrustersFieldNumber = 2,
+    kTimestampUsFieldNumber = 1,
+  };
+  // repeated uint32 thrusters = 2;
+  int thrusters_size() const;
+  private:
+  int _internal_thrusters_size() const;
+  public:
+  void clear_thrusters();
+  private:
+  uint32_t _internal_thrusters(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      _internal_thrusters() const;
+  void _internal_add_thrusters(uint32_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      _internal_mutable_thrusters();
+  public:
+  uint32_t thrusters(int index) const;
+  void set_thrusters(int index, uint32_t value);
+  void add_thrusters(uint32_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      thrusters() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      mutable_thrusters();
+
+  // uint64 timestamp_us = 1;
+  void clear_timestamp_us();
+  uint64_t timestamp_us() const;
+  void set_timestamp_us(uint64_t value);
+  private:
+  uint64_t _internal_timestamp_us() const;
+  void _internal_set_timestamp_us(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:rov.telemetry.ThrusterCommand)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > thrusters_;
+    mutable std::atomic<int> _thrusters_cached_byte_size_;
+    uint64_t timestamp_us_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -1121,7 +1582,7 @@ class test final :
                &_test_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    7;
 
   friend void swap(test& a, test& b) {
     a.Swap(&b);
@@ -2081,6 +2542,341 @@ inline void JoystickCommand::set_yaw(float value) {
   // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.yaw)
 }
 
+// uint32 is_fine = 8;
+inline void JoystickCommand::clear_is_fine() {
+  _impl_.is_fine_ = 0u;
+}
+inline uint32_t JoystickCommand::_internal_is_fine() const {
+  return _impl_.is_fine_;
+}
+inline uint32_t JoystickCommand::is_fine() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.is_fine)
+  return _internal_is_fine();
+}
+inline void JoystickCommand::_internal_set_is_fine(uint32_t value) {
+  
+  _impl_.is_fine_ = value;
+}
+inline void JoystickCommand::set_is_fine(uint32_t value) {
+  _internal_set_is_fine(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.is_fine)
+}
+
+// bool is_pool_centric = 9;
+inline void JoystickCommand::clear_is_pool_centric() {
+  _impl_.is_pool_centric_ = false;
+}
+inline bool JoystickCommand::_internal_is_pool_centric() const {
+  return _impl_.is_pool_centric_;
+}
+inline bool JoystickCommand::is_pool_centric() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.is_pool_centric)
+  return _internal_is_pool_centric();
+}
+inline void JoystickCommand::_internal_set_is_pool_centric(bool value) {
+  
+  _impl_.is_pool_centric_ = value;
+}
+inline void JoystickCommand::set_is_pool_centric(bool value) {
+  _internal_set_is_pool_centric(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.is_pool_centric)
+}
+
+// bool pitch_lock = 10;
+inline void JoystickCommand::clear_pitch_lock() {
+  _impl_.pitch_lock_ = false;
+}
+inline bool JoystickCommand::_internal_pitch_lock() const {
+  return _impl_.pitch_lock_;
+}
+inline bool JoystickCommand::pitch_lock() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.pitch_lock)
+  return _internal_pitch_lock();
+}
+inline void JoystickCommand::_internal_set_pitch_lock(bool value) {
+  
+  _impl_.pitch_lock_ = value;
+}
+inline void JoystickCommand::set_pitch_lock(bool value) {
+  _internal_set_pitch_lock(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.pitch_lock)
+}
+
+// bool depth_lock = 11;
+inline void JoystickCommand::clear_depth_lock() {
+  _impl_.depth_lock_ = false;
+}
+inline bool JoystickCommand::_internal_depth_lock() const {
+  return _impl_.depth_lock_;
+}
+inline bool JoystickCommand::depth_lock() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.JoystickCommand.depth_lock)
+  return _internal_depth_lock();
+}
+inline void JoystickCommand::_internal_set_depth_lock(bool value) {
+  
+  _impl_.depth_lock_ = value;
+}
+inline void JoystickCommand::set_depth_lock(bool value) {
+  _internal_set_depth_lock(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.JoystickCommand.depth_lock)
+}
+
+// -------------------------------------------------------------------
+
+// ThrustCommand
+
+// uint64 timestamp_us = 1;
+inline void ThrustCommand::clear_timestamp_us() {
+  _impl_.timestamp_us_ = uint64_t{0u};
+}
+inline uint64_t ThrustCommand::_internal_timestamp_us() const {
+  return _impl_.timestamp_us_;
+}
+inline uint64_t ThrustCommand::timestamp_us() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.timestamp_us)
+  return _internal_timestamp_us();
+}
+inline void ThrustCommand::_internal_set_timestamp_us(uint64_t value) {
+  
+  _impl_.timestamp_us_ = value;
+}
+inline void ThrustCommand::set_timestamp_us(uint64_t value) {
+  _internal_set_timestamp_us(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.timestamp_us)
+}
+
+// float forward = 2;
+inline void ThrustCommand::clear_forward() {
+  _impl_.forward_ = 0;
+}
+inline float ThrustCommand::_internal_forward() const {
+  return _impl_.forward_;
+}
+inline float ThrustCommand::forward() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.forward)
+  return _internal_forward();
+}
+inline void ThrustCommand::_internal_set_forward(float value) {
+  
+  _impl_.forward_ = value;
+}
+inline void ThrustCommand::set_forward(float value) {
+  _internal_set_forward(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.forward)
+}
+
+// float strafe = 3;
+inline void ThrustCommand::clear_strafe() {
+  _impl_.strafe_ = 0;
+}
+inline float ThrustCommand::_internal_strafe() const {
+  return _impl_.strafe_;
+}
+inline float ThrustCommand::strafe() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.strafe)
+  return _internal_strafe();
+}
+inline void ThrustCommand::_internal_set_strafe(float value) {
+  
+  _impl_.strafe_ = value;
+}
+inline void ThrustCommand::set_strafe(float value) {
+  _internal_set_strafe(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.strafe)
+}
+
+// float vertical = 4;
+inline void ThrustCommand::clear_vertical() {
+  _impl_.vertical_ = 0;
+}
+inline float ThrustCommand::_internal_vertical() const {
+  return _impl_.vertical_;
+}
+inline float ThrustCommand::vertical() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.vertical)
+  return _internal_vertical();
+}
+inline void ThrustCommand::_internal_set_vertical(float value) {
+  
+  _impl_.vertical_ = value;
+}
+inline void ThrustCommand::set_vertical(float value) {
+  _internal_set_vertical(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.vertical)
+}
+
+// float pitch = 5;
+inline void ThrustCommand::clear_pitch() {
+  _impl_.pitch_ = 0;
+}
+inline float ThrustCommand::_internal_pitch() const {
+  return _impl_.pitch_;
+}
+inline float ThrustCommand::pitch() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.pitch)
+  return _internal_pitch();
+}
+inline void ThrustCommand::_internal_set_pitch(float value) {
+  
+  _impl_.pitch_ = value;
+}
+inline void ThrustCommand::set_pitch(float value) {
+  _internal_set_pitch(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.pitch)
+}
+
+// float roll = 6;
+inline void ThrustCommand::clear_roll() {
+  _impl_.roll_ = 0;
+}
+inline float ThrustCommand::_internal_roll() const {
+  return _impl_.roll_;
+}
+inline float ThrustCommand::roll() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.roll)
+  return _internal_roll();
+}
+inline void ThrustCommand::_internal_set_roll(float value) {
+  
+  _impl_.roll_ = value;
+}
+inline void ThrustCommand::set_roll(float value) {
+  _internal_set_roll(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.roll)
+}
+
+// float yaw = 7;
+inline void ThrustCommand::clear_yaw() {
+  _impl_.yaw_ = 0;
+}
+inline float ThrustCommand::_internal_yaw() const {
+  return _impl_.yaw_;
+}
+inline float ThrustCommand::yaw() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.yaw)
+  return _internal_yaw();
+}
+inline void ThrustCommand::_internal_set_yaw(float value) {
+  
+  _impl_.yaw_ = value;
+}
+inline void ThrustCommand::set_yaw(float value) {
+  _internal_set_yaw(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.yaw)
+}
+
+// uint32 is_fine = 8;
+inline void ThrustCommand::clear_is_fine() {
+  _impl_.is_fine_ = 0u;
+}
+inline uint32_t ThrustCommand::_internal_is_fine() const {
+  return _impl_.is_fine_;
+}
+inline uint32_t ThrustCommand::is_fine() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.is_fine)
+  return _internal_is_fine();
+}
+inline void ThrustCommand::_internal_set_is_fine(uint32_t value) {
+  
+  _impl_.is_fine_ = value;
+}
+inline void ThrustCommand::set_is_fine(uint32_t value) {
+  _internal_set_is_fine(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.is_fine)
+}
+
+// bool is_pool_centric = 9;
+inline void ThrustCommand::clear_is_pool_centric() {
+  _impl_.is_pool_centric_ = false;
+}
+inline bool ThrustCommand::_internal_is_pool_centric() const {
+  return _impl_.is_pool_centric_;
+}
+inline bool ThrustCommand::is_pool_centric() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrustCommand.is_pool_centric)
+  return _internal_is_pool_centric();
+}
+inline void ThrustCommand::_internal_set_is_pool_centric(bool value) {
+  
+  _impl_.is_pool_centric_ = value;
+}
+inline void ThrustCommand::set_is_pool_centric(bool value) {
+  _internal_set_is_pool_centric(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrustCommand.is_pool_centric)
+}
+
+// -------------------------------------------------------------------
+
+// ThrusterCommand
+
+// uint64 timestamp_us = 1;
+inline void ThrusterCommand::clear_timestamp_us() {
+  _impl_.timestamp_us_ = uint64_t{0u};
+}
+inline uint64_t ThrusterCommand::_internal_timestamp_us() const {
+  return _impl_.timestamp_us_;
+}
+inline uint64_t ThrusterCommand::timestamp_us() const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrusterCommand.timestamp_us)
+  return _internal_timestamp_us();
+}
+inline void ThrusterCommand::_internal_set_timestamp_us(uint64_t value) {
+  
+  _impl_.timestamp_us_ = value;
+}
+inline void ThrusterCommand::set_timestamp_us(uint64_t value) {
+  _internal_set_timestamp_us(value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrusterCommand.timestamp_us)
+}
+
+// repeated uint32 thrusters = 2;
+inline int ThrusterCommand::_internal_thrusters_size() const {
+  return _impl_.thrusters_.size();
+}
+inline int ThrusterCommand::thrusters_size() const {
+  return _internal_thrusters_size();
+}
+inline void ThrusterCommand::clear_thrusters() {
+  _impl_.thrusters_.Clear();
+}
+inline uint32_t ThrusterCommand::_internal_thrusters(int index) const {
+  return _impl_.thrusters_.Get(index);
+}
+inline uint32_t ThrusterCommand::thrusters(int index) const {
+  // @@protoc_insertion_point(field_get:rov.telemetry.ThrusterCommand.thrusters)
+  return _internal_thrusters(index);
+}
+inline void ThrusterCommand::set_thrusters(int index, uint32_t value) {
+  _impl_.thrusters_.Set(index, value);
+  // @@protoc_insertion_point(field_set:rov.telemetry.ThrusterCommand.thrusters)
+}
+inline void ThrusterCommand::_internal_add_thrusters(uint32_t value) {
+  _impl_.thrusters_.Add(value);
+}
+inline void ThrusterCommand::add_thrusters(uint32_t value) {
+  _internal_add_thrusters(value);
+  // @@protoc_insertion_point(field_add:rov.telemetry.ThrusterCommand.thrusters)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+ThrusterCommand::_internal_thrusters() const {
+  return _impl_.thrusters_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+ThrusterCommand::thrusters() const {
+  // @@protoc_insertion_point(field_list:rov.telemetry.ThrusterCommand.thrusters)
+  return _internal_thrusters();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+ThrusterCommand::_internal_mutable_thrusters() {
+  return &_impl_.thrusters_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+ThrusterCommand::mutable_thrusters() {
+  // @@protoc_insertion_point(field_mutable_list:rov.telemetry.ThrusterCommand.thrusters)
+  return _internal_mutable_thrusters();
+}
+
 // -------------------------------------------------------------------
 
 // test
@@ -2138,6 +2934,10 @@ inline void test::set_allocated_msg(std::string* msg) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

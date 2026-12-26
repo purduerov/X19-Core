@@ -345,6 +345,8 @@ When running on the Raspberry Pi connected to the Surface Topside Laptop via Eth
 | **5555** | ZMQ (TCP) | Surface Telemetry | Receives telemetry packets on topic `telemetry` |
 | **5556** | ZMQ (TCP) | Surface IP Publisher | Receives Surface IP broadcast on topic `surface_ip` |
 | **5557** | ZMQ (TCP) | IMU Node | Publishes `ImuData` packets on topic `imu` |
+| **5558** | ZMQ (TCP) | ROV Main Node | Receives `JoystickCommand` from Surface on topic `joystick` |
+| **5559** | ZMQ (TCP) | ROV Main Node | Publishes repackaged `JoystickCommand` on topic `thrust_command` (Core-internal, rov_main -> thrust_control) |
 | **8554** | RTSP (TCP) | Go2RTC Server | Pushes RTSP camera streams to Surface media server |
 
 ### Running on Raspberry Pi (Hardware Network Setup):
